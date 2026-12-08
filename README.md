@@ -35,5 +35,6 @@ dotnet run --project "oop/01-veterinary-clinic/Exam_N23_Safronova_Arina/Exam_N23
 - Original source is retained except for anonymized sample records and example email domains. Some classroom exercises may contain unfinished logic or defects.
 - Blank templates, duplicate root-level files, build artifacts and local IDE files are omitted.
 - Student identifiers are synthetic demonstration values, not valid national identity codes.
-- Compilation and interactive execution have not been independently verified.
+- All 14 projects compile successfully with .NET SDK 7.0.410 (`net7.0` target unchanged). See [QUALITY_AUDIT.md](QUALITY_AUDIT.md) for per-project build warnings, smoke-test notes and known academic defects.
+- Interactive menu flows were only partially exercised under redirected stdin; use a real terminal for full runtime checks.
 - Some exercises and comments use Russian.

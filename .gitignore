@@ -1,0 +1,30 @@
+## .NET build outputs
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Oo]ut/
+
+## Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.useros
+*.suo
+*.rsuser
+*.sln.docstates
+
+## NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+## OS / editor junk
+.DS_Store
+Thumbs.db
+*~
+
+## Runtime artifacts from academic console apps
+library.txt
+*.log
