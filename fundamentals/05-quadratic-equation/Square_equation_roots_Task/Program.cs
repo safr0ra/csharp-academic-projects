@@ -10,7 +10,7 @@ internal class Program
         Console.WriteLine("Your initial data:");
         Console.Write("a = ");
         a = Convert.ToDouble(Console.ReadLine());
-        if (a == 0)
+        while (a == 0)
         {
             Console.WriteLine("Inappropriate data for a quadratic equation. a cannot equal 0");
             Console.Write("a = ");

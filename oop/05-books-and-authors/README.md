@@ -1,6 +1,6 @@
 # Books and authors
 
-Academic C# exercise. Classroom composition exercise with arrays of authors and overloaded constructors; original exercise may contain defects.
+Academic C# exercise. Classroom composition exercise with arrays of authors and overloaded constructors.
 
 ## Run
 

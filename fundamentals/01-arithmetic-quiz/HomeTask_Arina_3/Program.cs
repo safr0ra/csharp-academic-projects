@@ -48,7 +48,7 @@ internal class Program
                 }
                 Console.WriteLine();
             }
-            else if (op == 1 && a < b)
+            else if (op == 1 && a <= b)
             {
                 Console.Write("{0} - {1} = ", b, a);
                 result = b - a;
