@@ -24,17 +24,17 @@ All 14 projects: **0 errors**. Warnings are nullable-reference / member-hiding d
 |---|---|---|---|
 | oop/01-veterinary-clinic | Pass | 4 (CS8618) | **Verified** demo path (dog/cat/horse report). Ends on `Console.ReadKey`. |
 | oop/02-student-list | Pass | 0 | **Verified** demo list + surname search. Synthetic IDs accepted by structural validator. |
-| oop/03-inventory-expiration | Pass | 7 (CS8600) | **Verified** one-product expired sample with piped input. Full batch path **untested**. Validation loops retry forever on EOF. |
+| oop/03-inventory-expiration | Pass | 7 (CS8600) | **Verified** one-product expired sample with piped input. Full batch path **untested**. Validation loops retry forever on EOF. Unused `MyConsole.cs` (incl. Cyrillic helper) is never called from `Main`. |
 | oop/04-rectangle | Pass | 2 (CS0108) | **Verified** default/parameter/constraint demos. |
 | oop/05-books-and-authors | Pass | 0 | **Verified** demo runs. Known academic defects retained (see below). |
 | oop/06-progressions | Pass | 0 | **Verified** arithmetic/geometric printouts. Stub `Progression.cs` (`program_7` namespace) is unused leftover; real types live in `Program.cs`. |
-| oop/07-library-catalog | Pass | 21 (nullable) | Menu **starts** and `LoadFile` tolerates missing `library.txt`. Full menu/search/save path **not fully verified** (pause uses `ReadKey`). |
-| oop/08-person-list | Pass | 9 (nullable) | Menu show-all **verified**. Add/remove flows **partially untested**. Hardcoded demo block is commented out. |
+| oop/07-library-catalog | Pass | 21 (nullable) | Menu **starts** (incl. `StartCyrillic` / code-page registration) and `LoadFile` tolerates missing `library.txt`. Full menu/search/save path **not fully verified** (pause uses `ReadKey`). No extra NuGet package required on SDK 7.0.410. |
+| oop/08-person-list | Pass | 9 (nullable) | Menu show-all **verified**. Add/remove flows **partially untested**. Hardcoded demo block is commented out. Empty stub `PersonList.cs` (`Class_PersonList` namespace) is unused; live types are in `Program.cs`. |
 | fundamentals/01-arithmetic-quiz | Pass | 4 (nullable Parse) | **Verified** graded quiz with piped answers. If subtraction draws `a == b`, that iteration asks no question (academic quirk). |
 | fundamentals/02-bank-deposit | Pass | 0 | **Verified** sample `5000 / 5% / 90 days` → income `67.81`. Second prompt after `< 1000` **untested**. |
 | fundamentals/03-student-grades | Pass | 0 | **Verified** for `N=5` (random scores). Negative `N` would throw (unvalidated input). |
 | fundamentals/04-loop-exercises | Pass | 0 | **Verified** tables + multiplication input `5`. |
-| fundamentals/05-quadratic-equation | Pass | 0 | **Verified** `1, -3, 2` → roots `2, 1`. Display formats `b` without parentheses. Second `a` prompt after `a==0` **untested**. |
+| fundamentals/05-quadratic-equation | Pass | 0 | **Verified** `1, -3, 2` → roots `2, 1`. Display formats `b` without parentheses. If `a` is entered as `0` twice, computation continues and prints **NaN / ±∞** (doubles do not throw on `/ 0.0`). |
 | fundamentals/06-calculator | Pass | 1 (CS8600) | **Verified** `10 Add 5` → `15`. |
 
 ### Legend
@@ -47,8 +47,14 @@ All 14 projects: **0 errors**. Warnings are nullable-reference / member-hiding d
 
 1. **Books and authors** — three-argument `Book` constructor allocates `Author[]` then writes properties on null slots (would NRE if used). Four-argument constructor (used by `Main`) stores shared references. `Quantity` setter assigns `price` instead of `quantity`. Invalid author gender `'s'` is coerced to `'f'` with a console message.
 2. **Arithmetic quiz** — subtraction when `a == b` skips the question for that loop index.
-3. **Progressions** — empty stub class file retained; geometric progression with large ratio can overflow `long` (demo intentionally prints large values).
-4. **Library catalog** — `FindTitle` / file load can return or dereference nulls; nullable warnings reflect that. Persistence writes `library.txt` in the process working directory.
+3. **Quadratic equation** — `a == 0` is only re-prompted once; a second `0` still runs the root formulas and yields NaN/∞ (**verified**).
+4. **Progressions / person list** — empty stub class files retained (`Progression.cs`, `PersonList.cs`); geometric progression with large ratio can wrap `long` (demo intentionally prints large values).
+5. **Library catalog** — `FindTitle` / file load can return or dereference nulls; nullable warnings reflect that. Persistence writes `library.txt` in the process working directory.
+6. **Inventory** — unused `MyConsole.cs` helper retained; active program does not call it.
+
+### Follow-up from static review
+
+A second-pass static review ([Static runtime risk review](bc-ea29cc65-c533-522e-916c-6bf3930b50eb)) flagged a possible missing `System.Text.Encoding.CodePages` package for library/inventory Cyrillic helpers. **Not confirmed:** both projects compile cleanly on SDK 7.0.410, and library startup (which calls `StartCyrillic`) was smoke-tested successfully. Inventory’s helper is unused. Source was left unchanged.
 
 ## What was intentionally not changed
 
