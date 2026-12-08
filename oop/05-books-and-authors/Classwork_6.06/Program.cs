@@ -110,6 +110,7 @@ namespace Task_Book
             {
 
                 // this.authors[i] = authors[i];
+                this.authors[i] = new Author(authors[i].Name, authors[i].Email, authors[i].Gender);
                 this.authors[i].Name = authors[i].Name;
                 this.authors[i].Email = authors[i].Email;
                 this.authors[i].Gender = authors[i].Gender;
@@ -165,7 +166,7 @@ namespace Task_Book
         public int Quantity
         {
             get { return quantity; }
-            set { price = value; }
+            set { quantity = value; }
         }
 
         public override string ToString()

@@ -16,6 +16,12 @@ namespace GoodsTask
                 Console.Write("Введите количество товаров: ");
                 string input = Console.ReadLine();
 
+                if (input == null)
+                {
+                    Console.WriteLine("Ввод завершён.");
+                    return;
+                }
+
                 if (string.IsNullOrWhiteSpace(input))
                 {
                     Console.WriteLine("Количество не может быть пустым.");
@@ -45,6 +51,12 @@ namespace GoodsTask
                     Console.Write("1 - Продукт, 2 - Партия: ");
                     string input = Console.ReadLine();
 
+                    if (input == null)
+                    {
+                        Console.WriteLine("Ввод завершён.");
+                        return;
+                    }
+
                     if (int.TryParse(input, out type) && (type == 1 || type == 2))
                     {
                         break;
@@ -60,6 +72,12 @@ namespace GoodsTask
                     Console.Write("Название: ");
                     name = Console.ReadLine();
 
+                    if (name == null)
+                    {
+                        Console.WriteLine("Ввод завершён.");
+                        return;
+                    }
+
                     if (!string.IsNullOrWhiteSpace(name))
                     {
                         break;
@@ -74,6 +92,12 @@ namespace GoodsTask
                 {
                     Console.Write("Цена: ");
                     string input = Console.ReadLine();
+
+                    if (input == null)
+                    {
+                        Console.WriteLine("Ввод завершён.");
+                        return;
+                    }
 
                     if (string.IsNullOrWhiteSpace(input))
                     {
@@ -96,6 +120,12 @@ namespace GoodsTask
                 {
                     Console.Write("Дата (dd.MM.yyyy): ");
                     string input = Console.ReadLine();
+
+                    if (input == null)
+                    {
+                        Console.WriteLine("Ввод завершён.");
+                        return;
+                    }
 
                     if (string.IsNullOrWhiteSpace(input))
                     {
@@ -129,6 +159,12 @@ namespace GoodsTask
                     Console.Write("Срок годности (в днях): ");
                     string input = Console.ReadLine();
 
+                    if (input == null)
+                    {
+                        Console.WriteLine("Ввод завершён.");
+                        return;
+                    }
+
                     if (string.IsNullOrWhiteSpace(input))
                     {
                         Console.WriteLine("Срок годности не может быть пустым.");
@@ -160,6 +196,12 @@ namespace GoodsTask
                     {
                         Console.Write("Количество: ");
                         string input = Console.ReadLine();
+
+                        if (input == null)
+                        {
+                            Console.WriteLine("Ввод завершён.");
+                            return;
+                        }
 
                         //если ничего не ввели
                         if (string.IsNullOrWhiteSpace(input))

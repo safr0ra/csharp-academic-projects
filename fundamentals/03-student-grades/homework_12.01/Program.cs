@@ -5,6 +5,13 @@ internal class Program
         Console.Write("Enter the number of students: ");
         int N = Convert.ToInt32(Console.ReadLine());
 
+        while (N <= 0)
+        {
+            Console.WriteLine("Number of students must be positive.");
+            Console.Write("Enter the number of students: ");
+            N = Convert.ToInt32(Console.ReadLine());
+        }
+
         int[] scores = new int[N];
         int[] grades = new int[N];
 
